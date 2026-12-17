@@ -5,7 +5,7 @@ Function characteristics:
 - You want to compute and return a single value
 - Can’t modify data
 - Only uses IN parameters
-- 
+
 Procedure characteristics:
 - Perform actions like inserting data, updating records, generating reports
 - Can return multiple values
