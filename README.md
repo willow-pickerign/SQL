@@ -19,7 +19,8 @@ An introduction the SQL Programming Language
   - _Learning SQL Stack Overflow_ - it's a free eBook textbook that goes through SQL skills
   - _SQL Tutorial Playlist by Software Testing Mentor_ - it's a YouTube playlist where each short video showcases a concept or skill
   
-  
+## How to Read Files in Repository
+The files in this repository are labeled alphabetically so you read the information in an order that gets into more complex topics. The readings are designated with a capital letter. The code to run is a .txt file and is labelled with the capital letter that belongs to its reading, followed by a lowercase b.
 
 ## Credits
 [https://www.ibm.com/think/topics/structured-query-language](url)
