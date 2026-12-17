@@ -48,7 +48,7 @@ BEGIN
 <procedureName doing its thing>
 END
 
-##Calling a procedure syntax. Refresh your table to see how it’s been altered.
+## Calling a procedure syntax. Refresh your table to see how it’s been altered.
 CALL procedure_name();
 
 # IN, INOUT, OUT Parameters & What They Reveal About SQL
