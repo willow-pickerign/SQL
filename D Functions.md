@@ -17,9 +17,8 @@ CREATE function function_name(parameter datatype)
 BEGIN
 <function activity>
 END
-Call the function by
 
-## Calling a function syntax. This will give you the query result.
+## Calling a function syntax. (This will give you the query result.)
 SELECT function_name(parameter datatype) AS column_name;
 
 ## Recursive functions??
@@ -50,7 +49,7 @@ BEGIN
 <procedureName doing its thing>
 END
 
-## Calling a procedure syntax. Refresh your table to see how it’s been altered.
+## Calling a procedure syntax. (Refresh your table to see how it’s been altered.)
 CALL procedure_name();
 
 # IN, INOUT, OUT Parameters & What They Reveal About SQL
