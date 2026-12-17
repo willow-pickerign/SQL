@@ -68,6 +68,7 @@ INOUT Parameters: This is passing by reference. You call in the argument you wan
 
 To declare what type of parameter you want to use in a procedure, type it as all-caps, replacing PARAMETER_TYPE
 CREATE PROCEDURE procedureName(PARAMETER_TYPE argumentName <datatype>)
+
 BEGIN
 procedureName doing its thing
 END
@@ -76,8 +77,8 @@ END
 
 MySQL stores arguments, parameters, and local variables in a MEMORY storage engine (formerly, a HEAP). Since arguments, parameters, and local variables are temporary, the MEMORY storage engine creates special, temporary tables that store these components during execution. The table can grow to the size that the max heap table size system variable (a global variable) determines.
 
-Since local variables only exist during runtime, they are not stored on a stack or heap. They exist temporarily in the MEMORY storage engine.
-
 Local variables exist in the scope of the BEGIN and END block where it’s declared and executed. 
+
+Since local variables only exist during runtime, they are not stored on a stack or heap. They exist temporarily in the MEMORY storage engine.
 
 While there aren’t typical side-effects with using SQL, it’s best practice to use a procedure if you want to change a value in a table, instead of a function. Also, make sure that you label the function as DETERMINISTIC so that it always returns the same result for the same input values.
