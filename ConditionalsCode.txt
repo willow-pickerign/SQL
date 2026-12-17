@@ -1,0 +1,29 @@
+#here are examples of an if/elseif/else statement block and case statements. 
+#comment out the example you don't want to run.
+
+#if statements to add for seasonal birthdays. This places the employee's birthday into a table depending on their birth month
+
+IF month IN (1, 2, 12) THEN
+INSERT INTO WinterBirthdays(Month, Day, Year) VALUES (month, day, year);
+
+ELSE IF month IN (3, 4, 5) THEN
+INSERT INTO SpringBirthdays(Month, Day, Year) VALUES (month, day, year);
+
+ELSE IF month IN (6, 7, 8) THEN
+INSERT INTO SummerBirthdays(Month, Day, Year) VALUES (month, day, year);
+
+ELSE 
+INSERT INTO AutumnBirthdays(Month, Day, Year) VALUES (month, day, year);
+
+END IF;
+
+#case statement. It has all employees in the same table, but has a column that labels their birthday season
+
+SELECT EmployeeName, BirthMonth  #columns in EmployeeBirthday table
+CASE
+WHEN BirthMonth IN (1, 2, 12) THEN 'Winter'
+WHEN BirthMonth IN (3, 4, 5) THEN 'Spring'
+WHEN BirthMonth IN (6, 7, 8) THEN 'Summer'
+ELSE 'Autumn'
+END AS BirthSeason    #column that's being affected
+FROM EmployeeBirthdays  #the table
