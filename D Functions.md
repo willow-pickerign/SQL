@@ -46,7 +46,9 @@ CREATE FUNCTION calcAge (birthYear INT, birthMonth VARCHAR) RETURNS INT...
 ## Declaring a procedure syntax
 CREATE PROCEDURE procedureName(PARAMETER_TYPE argumentName <datatype>)
 BEGIN
-<procedureName doing its thing>
+
+procedureName doing its thing
+
 END
 
 ## Calling a procedure syntax. (Refresh your table to see how it’s been altered.)
