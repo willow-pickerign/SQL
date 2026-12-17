@@ -1,0 +1,75 @@
+#first, we're going to insert 3 employees into the employee table to play around with
+
+INSERT INTO Employees (first_name, last_name, age, years_working)
+  VALUES ('Haley', 'Johnson', 34, 6),
+   ('William', 'Doody', 96, 58),
+   ('Lola', 'Mamison', 53, 25);
+INSERT INTO Employees (first_name, age, years_working)
+  VALUES ('Bob Cranklin', 49, 32);
+
+
+## ----------------------------------------------------------------
+
+# here's a function that takes in the age and years_working and multiplies them to see how much their theoretical workload would be if they worked that much. It makes a separate table
+
+CREATE FUNCTION theoreticalWorkload(age INT, years_working INT)
+  RETURNS INT
+  BEGIN
+  DECLARE workload INT;
+  SET workload = age * years_working; 
+  RETURN workload;
+  END
+
+### now, to call it...
+
+SELECT theoreticalWorkload(34, 6) AS result;
+
+## ----------------------------------------------------------------
+
+# here's another recursive function that makes 6 rows
+
+WITH RECURSIVE salary (n) AS (
+  SELECT 1
+  UNION ALL
+  SELECT n + 1 FROM salary WHERE n < 6)
+  SELECT * FROM salary;
+
+## ----------------------------------------------------------------
+
+# a procedure that takes in a string (a full name), splits it into 2 strings (first and last name), and returns both strings. For this, Bob Cranklin accidentally had both names stored within first_name. Here's how to separate it.
+
+CREATE PROCEDURE `splitName`(
+ IN full_name VARCHAR (300),
+ OUT firstN VARCHAR (300),
+ OUT lastN VARCHAR (300))
+ BEGIN
+  SET lastN = SUBSTRING_INDEX(full_name, ' ',-1);
+  SET firstN = SUBSTRING_INDEX(full_name, ' ',1);
+  UPDATE Employees
+  SET last_name = lastN,
+      first_name = firstN
+  WHERE first_name = full_name;
+
+END
+
+### now to call it...
+
+CALL splitName('Bob Cranklin', @first, @last);
+
+## ----------------------------------------------------------------
+
+# if you don't believe me that SQL is pass-by reference, here's an example. Even if I change the age, it just creates a new query result that has the new age while keeping the old age remaining in the table
+
+CREATE FUNCTION getAge(age INT)
+  RETURNS INT
+  BEGIN
+  DECLARE testAgeChange INT;
+  SET testAgeChange = age*20;
+  SET age = testAgeChange;
+  RETURN age;
+END
+
+### now to call it...
+
+SELECT getAge(34) AS age;
+
