@@ -1,13 +1,15 @@
 # Preface
-In MySQL, functions return a value, but they don’t alter the table. That’s a job for procedures. To decide which one you want to use, consider their characteristics: \n
+In MySQL, functions return a value, but they don’t alter the table. That’s a job for procedures. To decide which one you want to use, consider their characteristics:
+
 Function characteristics:
-You want to compute and return a single value
-Can’t modify data
-Only uses IN parameters
+- You want to compute and return a single value
+- Can’t modify data
+- Only uses IN parameters
+- 
 Procedure characteristics:
-Perform actions like inserting data, updating records, generating reports
-Can return multiple values
-No direct return value, have to use IN, OUT, and INOUT for parameters
+- Perform actions like inserting data, updating records, generating reports
+- Can return multiple values
+- No direct return value, have to use IN, OUT, and INOUT for parameters
 
 # Functions
 ## Declaring a function syntax
