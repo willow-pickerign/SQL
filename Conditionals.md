@@ -47,3 +47,10 @@ ORDER BY population_count
 
 It doesn’t short circuit because the OR condition is combined with the IN and NOT IN clause. If it was AND or OR, it would’ve short circuited. However, with IN and NOT IN, MySQL has to evaluate the entire set to see if it exists.
 
+## Resources
+- [https://medium.com/practical-coders-chronicles/your-sql-condition-is-wrong-it-will-short-circuit-no-it-wont-f2b04681f174](url)
+- [https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements](url)
+- [https://www.mysqltutorial.org/mysql-basics/mysql-boolean/](url)
+- [https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/case-statement](url)
+- [https://www.techonthenet.com/mariadb/and_or.php](url)
+- [https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/if](url)
