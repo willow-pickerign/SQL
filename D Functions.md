@@ -82,3 +82,12 @@ Local variables exist in the scope of the BEGIN and END block where it’s decla
 Since local variables only exist during runtime, they are not stored on a stack or heap. They exist temporarily in the MEMORY storage engine.
 
 While there aren’t typical side-effects with using SQL, it’s best practice to use a procedure if you want to change a value in a table, instead of a function. Also, make sure that you label the function as DETERMINISTIC so that it always returns the same result for the same input values.
+
+# References
+- [https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-function](url)
+- [https://dev.mysql.com/doc/refman/8.4/en/with.html#common-table-expressions-recursive](url)
+- [https://www.geeksforgeeks.org/mysql/mysql-creating-stored-function/](url)
+- [https://www.w3tutorials.net/blog/mysql-procedure-vs-function-which-would-i-use-when/](url)
+- [https://www.mysqltutorial.org/mysql-stored-procedure/stored-procedures-parameters-in-mysql/](url)
+- [https://dev.mysql.com/doc/refman/9.7/en/memory-storage-engine.html](url)
+- [https://dev.mysql.com/doc/refman/8.4/en/stored-program-variables.html](url)
