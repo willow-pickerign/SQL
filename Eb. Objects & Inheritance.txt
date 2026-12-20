@@ -1,0 +1,54 @@
+#creating objects with single table inheritance
+
+#creating the parent table
+CREATE TABLE Person(
+  person_ID INT PRIMARY KEY,
+  type VARCHAR(30) NOT NULL, #here is the discriminator column
+  first_name VARCHAR (100),
+  last_name VARCHAR (100),
+  major VARCHAR (100), #this is for Students
+  teach_class VARCHAR (100) #this is for Faculty
+);
+
+
+#inserting some values into the parent table
+
+INSERT INTO Person (person_ID, type, first_name, last_name, major, teach_class)
+  VALUES
+  (29539, 'Student', 'Tori', 'Vega', 'Singer', NULL),
+  (83025, 'Student', 'Cat', 'Valentine', 'SFX Artist', NULL),
+  (49021, 'Student', 'Andre', 'Harris', 'Musician', NULL),
+  (20582, 'Student', 'Jade', 'West', 'Actor', NULL),
+  (56550, 'Student', 'Beck', 'Oliver', 'Actor', NULL),
+  (40754, 'Student', 'Robbie', 'Shapiro', 'Ventriloquist', NULL),
+  (31382, 'Faculty','Erwin', 'Sikowitz', NULL, 'Improv 101'),
+  (92857, 'Faculty','Lane', 'Alexander', NULL, 'Counselor');
+#----------------------------------------------------------------
+
+#a Person procedure that finds the students in the Person table
+CREATE PROCEDURE findStudents()
+BEGIN
+  SELECT * FROM Person
+  WHERE FIND_IN_SET('Student', type) > 0;
+END;
+
+#and to call it...
+call findStudents()
+
+#----------------------------------------------------------------
+
+#a Student function that counts how many students are actors
+
+CREATE FUNCTION countActors()
+  RETURNS INT
+BEGIN   
+  DECLARE actor_count INT;
+  SELECT COUNT(*) INTO actor_count
+  FROM Person
+  WHERE FIND_IN_SET('Actor', major) > 0;
+  RETURN actor_count; 
+END;
+
+#and to call it...
+
+SELECT countActors() AS actors;
